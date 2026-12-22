@@ -14,9 +14,9 @@ export function HomeWarranty({ lang }: { lang: Lang }) {
     <section className="theme-light section" data-header="light" aria-labelledby="warranty-title">
       <div className="wrap grid gap-y-16 lg:grid-cols-12 lg:gap-x-8">
         <figure className="lg:col-span-5">
-          <ShutterImage photo={photos.frenchDoors} sizes={coverSizes(photos.frenchDoors.src, "(min-width: 1024px) 40vw, 100vw", 4 / 5, DRIFT)} className="aspect-[4/5] w-full" />
+          <ShutterImage photo={photos.upvcHandle} sizes={coverSizes(photos.upvcHandle.src, "(min-width: 1024px) 40vw, 100vw", 4 / 5, DRIFT)} className="aspect-[4/5] w-full" />
           <figcaption className="t-label mt-4 text-ink-2">
-            {lang === "ar" ? "أبواب uPVC بيضاء — نتابع معك بعد التسليم" : "White uPVC doors — still with you after handover"}
+            {lang === "ar" ? "نتابع معك بعد التسليم" : "Still with you after handover"}
           </figcaption>
         </figure>
 

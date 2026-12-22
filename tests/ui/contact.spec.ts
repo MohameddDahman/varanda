@@ -32,10 +32,11 @@ for (const lang of ["en", "ar"] as const) {
     await expect(page.locator(".whatsapp-fab")).toBeHidden();
 
     // People by job title only.
-    await expect(main).toContainText(lang === "en" ? "Sales manager" : "مدير المبيعات");
+    await expect(main).toContainText(lang === "en" ? "Inquiries" : "استعلامات");
     await expect(main).not.toContainText(names[lang]);
     expect(await main.locator('a[href^="https://wa.me/"]').count()).toBeGreaterThan(0);
     expect(await main.locator('a[href^="tel:"]').count()).toBeGreaterThan(0);
+    for (const box of ["info", "sales"]) await expect(main.locator(`a[href="mailto:${box}@varandasystems.com"]`)).toBeVisible();
 
     for (const host of ["facebook.com", "instagram.com", "tiktok.com"]) {
       await expect(main.locator(`a[href^="https://www.${host}/"]`)).toHaveCount(1);

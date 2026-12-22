@@ -480,8 +480,8 @@ export const systems: SystemCategory[] = [
         image: "accStrikerSet",
         name: { en: "Strikers", ar: "السكاكات" },
         text: {
-          en: "uPVC strikers for sliding sashes, single hinged sashes and double hinged sashes, for a tight close.",
-          ar: "سكاكات PVC للجرار، وللمفصلي ضلفة واحدة، وللمفصلي ضلفتين، لغلق محكم.",
+          en: "Strikers for sliding sashes, single hinged sashes and double hinged sashes, for a tight close.",
+          ar: "سكاكات للجرار، وللمفصلي ضلفة واحدة، وللمفصلي ضلفتين، لغلق محكم.",
         },
       },
       {

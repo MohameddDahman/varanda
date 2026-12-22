@@ -34,6 +34,11 @@ export function ContactLines({ lang, className }: { lang: Lang; className?: stri
                   {person.phone}
                 </span>
               </span>
+              {person.email && (
+                <a href={mailHref(person.email)} className="mt-3 self-start text-ink-2 underline-offset-4 hover:underline" dir="ltr">
+                  {person.email}
+                </a>
+              )}
               {(call || chat) && (
                 <span className="contact-line-actions">
                   {call && (

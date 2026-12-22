@@ -55,13 +55,13 @@ export const projects: Project[] = [
     },
     body: [
       {
-        en: "With the roller shutters down, the ground floor closes up completely; with them up, wide glazed sliding doors open the rooms onto the lawn. Inside, a wide sliding window sits above a built-in window seat.",
-        ar: "عند إنزال الشاتر يُغلق الدور الأرضي بالكامل، وعند رفعه تفتح الأبواب الجرار الزجاجية العريضة الغرف على الحديقة. ومن الداخل يعلو شباك جرار عريض مقعدًا مدمجًا.",
+        en: "With the roller shutters down, the ground floor closes up completely; with them up, wide glazed sliding doors open the rooms onto the lawn.",
+        ar: "عند إنزال الشاتر يُغلق الدور الأرضي بالكامل، وعند رفعه تفتح الأبواب الجرار الزجاجية العريضة الغرف على الحديقة.",
       },
     ],
     systems: ["windows-doors", "roller-shutters"],
     cover: "modernVilla",
-    gallery: ["modernVillaFront", "modernVillaWindow"],
+    gallery: ["modernVillaShutters"],
   },
   {
     slug: "garden-villa",
@@ -75,8 +75,8 @@ export const projects: Project[] = [
     },
     body: [
       {
-        en: "Outside, the terrace doors close behind roller shutters; inside, tall windows with glazing bars and a decorative grille frame the garden.",
-        ar: "من الخارج تُغلق أبواب التراس خلف الشاتر، ومن الداخل تؤطر الشبابيك الطويلة ذات التقسيمات والحماية الزخرفية مشهد الحديقة.",
+        en: "From the inside, the terrace doors close with roller shutters, and tall windows with glazing bars and a decorative grille look onto the garden.",
+        ar: "من الداخل تُغلق أبواب التراس بالشاتر، وتطل الشبابيك الطويلة ذات التقسيمات والحماية الزخرفية على الحديقة.",
       },
     ],
     systems: ["windows-doors", "roller-shutters"],

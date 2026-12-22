@@ -34,7 +34,7 @@ export function structuredData(lang: Lang) {
     logo: `${site.url}/apple-icon`,
     image: `${site.url}/${lang}/opengraph-image`,
     ...(c.phone ? { telephone: c.phone } : {}),
-    ...(c.email ? { email: c.email } : {}),
+    ...((c.email ?? c.people[0]?.email) ? { email: c.email ?? c.people[0]?.email } : {}),
     ...(c.address
       ? {
           address: {
@@ -55,7 +55,8 @@ export function structuredData(lang: Lang) {
     contactPoint: c.people.map((p) => ({
       "@type": "ContactPoint",
       telephone: p.phone,
-      contactType: "sales",
+      contactType: p.role.en.toLowerCase(),
+      ...(p.email ? { email: p.email } : {}),
       // The job title, not the person: the site shows no names.
       name: p.role[lang],
       areaServed: "EG",

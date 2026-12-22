@@ -28,29 +28,30 @@ export const site = {
     people: [
       {
         name: { en: "Mohamed Mahrous Soliman", ar: "محمد محروس سليمان" },
-        role: { en: "Sales manager", ar: "مدير المبيعات" },
+        role: { en: "Inquiries", ar: "استعلامات" },
         phone: "+20 106 116 6677",
         whatsapp: "201061166677",
+        email: "info@varandasystems.com",
       },
       {
         name: { en: "Haitham Mohamed El-Halawany", ar: "هيثم محمد الحلواني" },
-        role: { en: "Sales supervisor", ar: "مشرف مبيعات" },
+        role: { en: "Sales", ar: "مبيعات" },
         phone: "+20 111 001 8160",
         whatsapp: "201110018160",
+        email: "sales@varandasystems.com",
       },
-    ] as { name: L; role: L; phone: string; whatsapp: string | null }[],
+    ] as { name: L; role: L; phone: string; whatsapp: string | null; email?: string | null }[],
     // The main line (sales) — used by the WhatsApp button and the site-visit form.
-    phone: "+20 106 116 6677" as string | null,
-    whatsapp: "201061166677" as string | null, // international format without +
-    email: null as string | null, // the company address, once it exists
+    phone: "+20 111 001 8160" as string | null,
+    whatsapp: "201110018160" as string | null, // international format without +
+    email: null as string | null, // a general address; each line above has its own
     address: {
       en: "Shops 224 & 225, 2nd floor, Building 314, Hala Mall, South 90th Street, Fifth Settlement, New Cairo",
       ar: "محل رقم 224 و225، الدور الثاني، مبنى 314، مول هلا، شارع التسعين الجنوبي، التجمع الخامس",
     } as L | null,
-    // The pin the client shared (their Google Maps link is labelled with a neighbouring shop,
-    // so the site points at the coordinates rather than that shop).
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=30.0258429%2C31.4646865" as string | null,
-    mapQuery: "30.0258429,31.4646865" as string | null, // what the embedded map shows
+    // VARANDA's own Google Maps listing (from the client, 2026-12-22).
+    mapsUrl: "https://maps.app.goo.gl/MFCcsQwoivx5N7sF7" as string | null,
+    mapQuery: "30.0258741,31.4645306" as string | null, // what the embedded map shows
     hours: null as L | null,
   },
   // The company's pages, edited on the dashboard's Contact screen; empty ones aren't shown.

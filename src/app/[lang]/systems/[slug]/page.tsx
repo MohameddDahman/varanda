@@ -352,7 +352,7 @@ function Showcase({ system, lang }: { system: SystemCategory; lang: Lang }) {
         <Reveal as="ul" items="li" className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {system.items.map((h) => (
             <li key={h.id}>
-              {h.image && <ProductPhoto photo={photos[h.image]} lang={lang} className="aspect-[16/10] bg-paper" />}
+              {h.image && <ProductPhoto photo={photos[h.image]} lang={lang} fit="cover" className="aspect-[5/4] bg-paper" />}
               <h3 className="t-h3 mt-6">{t(h.name)}</h3>
               <p className="t-body mt-3 text-ink-2">{t(h.text)}</p>
               {h.id === "handles" && (

@@ -21,10 +21,10 @@ const copy = {
   meta: { en: "Contact", ar: "تواصل معنا" },
   title: { en: "Contact VARANDA", ar: "تواصل مع VARANDA" },
   intro: {
-    en: "Message or call our sales team, follow us, visit the branch, or explore the website.",
-    ar: "راسل فريق المبيعات أو اتصل به، تابعنا، زر الفرع، أو تصفح الموقع.",
+    en: "Call, message or email us, follow us, or visit the branch.",
+    ar: "اتصل بنا أو راسلنا، تابعنا، أو زر فرعنا.",
   },
-  sales: { en: "Sales team", ar: "فريق المبيعات" },
+  sales: { en: "Call or message us", ar: "اتصل بنا أو راسلنا" },
   call: { en: "Call", ar: "اتصال" },
   whatsapp: { en: "WhatsApp", ar: "واتساب" },
   follow: { en: "Follow us", ar: "تابعنا" },
@@ -95,6 +95,12 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                         </span>
                       </span>
                     </a>
+                    {p.email && (
+                      <a className="links-btn" href={mailHref(p.email)}>
+                        <Icon name="mail" className="h-5 w-5" />
+                        <span dir="ltr">{p.email}</span>
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}

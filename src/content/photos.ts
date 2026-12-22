@@ -63,8 +63,8 @@ import glassDouble from "@/assets/profile/glass-double.jpg";
 // From the client's photo archive (2017–2025), enhanced: small WhatsApp copies AI-upscaled,
 // dark interiors lifted, colour corrected and given the same grade as the rest of the site.
 import modernVilla from "@/assets/photos/modern-villa.jpg";
-import modernVillaFront from "@/assets/photos/modern-villa-front.jpg";
-import modernVillaWindow from "@/assets/photos/modern-villa-window.jpg";
+import modernVillaShutters from "@/assets/photos/modern-villa-shutters.jpg";
+import upvcHandle from "@/assets/photos/upvc-handle.jpg";
 import frenchDoors from "@/assets/photos/french-doors.jpg";
 import frenchDoorsKitchen from "@/assets/photos/french-doors-kitchen.jpg";
 import frenchDoorsWindow from "@/assets/photos/french-doors-window.jpg";
@@ -212,11 +212,11 @@ export const photos = {
   profileSliding: p(profileSliding, "Sliding uPVC profile cut open to show its chambers and double glazing", "قطاع uPVC جرار مقطوع يظهر غرفه الداخلية والزجاج المزدوج"),
   profileHinged: p(profileHinged, "Hinged uPVC profile cut open to show its chambers and double glazing", "قطاع uPVC مفصلي مقطوع يظهر غرفه الداخلية والزجاج المزدوج"),
   accWindowHandles: p(accWindowHandles, "Two white window handles", "مقبضان أبيضان للشبابيك"),
-  accFlushHandle: p(accFlushHandle, "A white flush handle", "مقبض غاطس أبيض"),
-  acc3dHinge: p(acc3dHinge, "Box of a 3D adjustable door hinge, rated to 130 kg", "علبة مفصلة باب 3D قابلة للضبط، تتحمل حتى 130 كجم"),
-  accRollerFlat: p(accRollerFlat, "Flat track roller for sliding sashes", "عجل مسطرة للجرار"),
+  accFlushHandle: p(accFlushHandle, "Flush handles in white, brown and beige", "مقابض غاطسة بالأبيض والبني والبيج"),
+  acc3dHinge: p(acc3dHinge, "White 3D adjustable door hinge", "مفصلة باب 3D بيضاء قابلة للضبط"),
+  accRollerFlat: p(accRollerFlat, "Two flat track rollers for sliding sashes", "عجل مسطرة للجرار"),
   accRollerConcealed: p(accRollerConcealed, "Concealed twin-wheel roller for sliding sashes", "عجل دفن للجرار بعجلتين"),
-  accStrikerSet: p(accStrikerSet, "uPVC strikers for sliding and hinged sashes", "سكاكات PVC للجرار والمفصلي"),
+  accStrikerSet: p(accStrikerSet, "Strikers for hinged and sliding sashes", "سكاكات للمفصلي والجرار"),
   slatTera: p(slatTera, "TERA roller-shutter slat", "شريحة شيش TERA"),
   slatBk: p(slatBk, "BK roller-shutter slat", "شريحة شيش BK"),
   slatZinc: p(slatZinc, "ZINC roller-shutter slat", "شريحة شيش ZINC"),
@@ -230,9 +230,9 @@ export const photos = {
   glassReflective: p(glassReflective, "Reflective glass catching the sunset", "زجاج عاكس يعكس ضوء الغروب"),
   glassFume: p(glassFume, "Fumé tinted glass in a sliding window", "زجاج فاميه داكن في شباك جرار"),
   glassDouble: p(glassDouble, "Cross-section of a double-glazed unit", "مقطع في وحدة زجاج مزدوج"),
-  modernVilla: p(modernVilla, "Modern villa with its ground-floor roller shutters down", "فيلا مودرن والشاتر مُغلق على الدور الأرضي"),
-  modernVillaFront: p(modernVillaFront, "Garden side of the modern villa with large glazed doors on the ground floor", "واجهة الفيلا المودرن من ناحية الحديقة بأبواب زجاجية كبيرة في الدور الأرضي"),
-  modernVillaWindow: p(modernVillaWindow, "Wide sliding window above a built-in window seat", "شباك جرار عريض فوق مقعد مدمج"),
+  modernVilla: p(modernVilla, "Garden side of the modern villa with large glazed doors on the ground floor", "واجهة الفيلا المودرن من ناحية الحديقة بأبواب زجاجية كبيرة في الدور الأرضي"),
+  modernVillaShutters: p(modernVillaShutters, "Modern villa with its ground-floor roller shutters down", "فيلا مودرن والشاتر مُغلق على الدور الأرضي"),
+  upvcHandle: p(upvcHandle, "White handle on a uPVC window", "مقبض أبيض على شباك uPVC"),
   frenchDoors: p(frenchDoors, "White French doors opening onto a balcony, in a room with blue walls and a marble floor", "باب فرنسي أبيض على الشرفة في غرفة بحوائط زرقاء وأرضية رخام"),
   frenchDoorsKitchen: p(frenchDoorsKitchen, "Kitchen with two white uPVC windows above the counter", "مطبخ بشباكين uPVC أبيضين فوق الرخامة"),
   frenchDoorsWindow: p(frenchDoorsWindow, "White uPVC window with glazing bars in a blue dining room", "شباك uPVC أبيض بتقسيمات في غرفة طعام زرقاء"),

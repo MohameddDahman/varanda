@@ -22,7 +22,7 @@ export const contentGroups: { id: string; label: L; roots: string[] }[] = [
   { id: "systems", label: { en: "Systems and finishes", ar: "الأنظمة والألوان" }, roots: ["systems", "finishes"] },
 ];
 
-export type ContactPerson = { name: L; role: L; phone: string; whatsapp: string | null };
+export type ContactPerson = { name: L; role: L; phone: string; whatsapp: string | null; email?: string | null };
 export type Overrides = Record<string, unknown>;
 
 /** Contact details: edited on their own screen, not as texts. */
@@ -136,6 +136,8 @@ export const validSocialUrl = (network: SocialNetwork, v: unknown) => {
   }
 };
 
+const emailOk = (v: unknown) => str(v, 120) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v as string);
+
 /** Whether a value fits the path; anything else is refused. */
 export function validContent(path: string, value: unknown): boolean {
   const kind = textKinds.get(path);
@@ -149,7 +151,7 @@ export function validContent(path: string, value: unknown): boolean {
         value.length <= 6 &&
         value.every(
           (p) =>
-            p && typeof p === "object" && lOk(p.name, 120) && lOk(p.role, 120) && !!p.name.en.trim() && str(p.phone, 30) && /\d{6,}/.test(p.phone.replace(/\D/g, "")) && digits(p.whatsapp),
+            p && typeof p === "object" && lOk(p.name, 120) && lOk(p.role, 120) && !!p.name.en.trim() && str(p.phone, 30) && /\d{6,}/.test(p.phone.replace(/\D/g, "")) && digits(p.whatsapp) && (p.email == null || emailOk(p.email)),
         )
       );
     case "site.contact.phone":
@@ -157,7 +159,7 @@ export function validContent(path: string, value: unknown): boolean {
     case "site.contact.whatsapp":
       return digits(value);
     case "site.contact.email":
-      return value === null || (str(value, 120) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value as string));
+      return value === null || emailOk(value);
     case "site.contact.address":
     case "site.contact.hours":
       return value === null || (lOk(value, 300) && !!(value as L).en.trim() && !!(value as L).ar.trim());

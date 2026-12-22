@@ -27,13 +27,13 @@ export type ContactValues = {
 };
 
 // In the form every field is plain text; empty means "not shown".
-type Person = { name: L; role: L; phone: string; whatsapp: string };
+type Person = { name: L; role: L; phone: string; whatsapp: string; email: string };
 type Form = { people: Person[]; phone: string; whatsapp: string; email: string; address: L; hours: L; mapsUrl: string; mapQuery: string; social: Record<SocialNetwork, string> };
 const networks = Object.keys(socialNetworks) as SocialNetwork[];
 
 const emptyL: L = { en: "", ar: "" };
 const toForm = (v: ContactValues): Form => ({
-  people: v["site.contact.people"].map((p) => ({ ...p, whatsapp: p.whatsapp ?? "" })),
+  people: v["site.contact.people"].map((p) => ({ ...p, whatsapp: p.whatsapp ?? "", email: p.email ?? "" })),
   phone: v["site.contact.phone"] ?? "",
   whatsapp: v["site.contact.whatsapp"] ?? "",
   email: v["site.contact.email"] ?? "",
@@ -54,6 +54,7 @@ const toValues = (f: Form): ContactValues => ({
     role: { en: p.role.en.trim(), ar: p.role.ar.trim() },
     phone: p.phone.trim(),
     whatsapp: digits(p.whatsapp),
+    email: text(p.email),
   })),
   "site.contact.phone": text(f.phone),
   "site.contact.whatsapp": digits(f.whatsapp),
@@ -161,6 +162,7 @@ export function ContactEditor({ initial }: { initial: ContactValues }) {
             <div className="grid gap-4 md:grid-cols-2">
               <TextField label={t(a.contact.phone)} type="tel" value={p.phone} onChange={(phone) => setPerson(i, { phone })} />
               <TextField label={t(a.contact.whatsapp)} type="tel" value={p.whatsapp} hint={t(a.contact.whatsappHint)} onChange={(whatsapp) => setPerson(i, { whatsapp })} />
+              <TextField label={t(a.contact.email)} type="email" autoComplete="off" value={p.email} onChange={(email) => setPerson(i, { email })} />
             </div>
             <div className="flex flex-wrap gap-2">
               {i > 0 && (
@@ -180,7 +182,7 @@ export function ContactEditor({ initial }: { initial: ContactValues }) {
           <button
             type="button"
             className="adm-btn adm-btn-outline"
-            onClick={() => set("people", [...form.people, { name: { ...emptyL }, role: { ...emptyL }, phone: "", whatsapp: "" }])}
+            onClick={() => set("people", [...form.people, { name: { ...emptyL }, role: { ...emptyL }, phone: "", whatsapp: "", email: "" }])}
           >
             <AdminIcon name="plus" className="h-4 w-4" />
             {t(a.contact.addPerson)}

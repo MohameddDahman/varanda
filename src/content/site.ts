@@ -39,7 +39,7 @@ export const site = {
         whatsapp: "201110018160",
       },
     ] as { name: L; role: L; phone: string; whatsapp: string | null }[],
-    // The main line (sales) — used in the footer and by the request form's WhatsApp fallback.
+    // The main line (sales) — used by the WhatsApp button and the site-visit form.
     phone: "+20 106 116 6677" as string | null,
     whatsapp: "201061166677" as string | null, // international format without +
     email: null as string | null, // the company address, once it exists

@@ -163,8 +163,8 @@ export const a = {
   contact: {
     heading: { en: "Contact details", ar: "بيانات التواصل" },
     intro: {
-      en: "Shown on the contact page, in the footer and on the request form. Anything left empty is hidden on the site.",
-      ar: "تظهر في صفحة التواصل وأسفل الموقع وفي نموذج الطلب. أي خانة فارغة لا تظهر على الموقع.",
+      en: "Shown on the contact page and the site visit page. Anything left empty is hidden on the site.",
+      ar: "تظهر في صفحة التواصل وصفحة حجز المعاينة. أي خانة فارغة لا تظهر على الموقع.",
     },
     people: { en: "People to call", ar: "أشخاص للتواصل" },
     peopleHint: {
@@ -181,8 +181,8 @@ export const a = {
     moveUp: { en: "Move up", ar: "تحريك لأعلى" },
     main: { en: "Main line", ar: "الخط الرئيسي" },
     mainHint: {
-      en: "Used in the footer and the WhatsApp button. Site visit requests are sent to this WhatsApp number.",
-      ar: "يُستخدم أسفل الموقع وفي زر واتساب. طلبات المعاينة تُرسل إلى رقم الواتساب هذا.",
+      en: "Used by the WhatsApp button. Site visit requests are sent to this WhatsApp number.",
+      ar: "يُستخدم في زر واتساب. طلبات المعاينة تُرسل إلى رقم الواتساب هذا.",
     },
     email: { en: "Email", ar: "البريد الإلكتروني" },
     branch: { en: "Branch", ar: "الفرع" },

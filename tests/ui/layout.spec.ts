@@ -83,16 +83,17 @@ test("contact details link only when they're real", async ({ page }) => {
   const sample = (await page.locator(".sample-tag").count()) > 0;
   const links = lines.locator('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]');
   const footerLinks = page.locator('.site-footer a[href^="tel:"], .site-footer a[href^="mailto:"], .site-footer a[href*="wa.me"]');
+  // The footer leaves the details to the contact page it links to (the client's request).
+  await expect(footerLinks).toHaveCount(0);
+  await expect(page.locator('.site-footer a[href="/en/contact"]')).toHaveCount(1);
   if (sample) {
     await expect(links, "nothing dials while the details are samples").toHaveCount(0);
-    await expect(footerLinks).toHaveCount(0);
   } else {
     // Each person can be called and messaged, and the email opens a mail app.
     const people = await lines.locator(".contact-line-actions").count();
     expect(people).toBeGreaterThan(0);
     await expect(lines.locator('a[href^="tel:"]')).toHaveCount(people);
     await expect(lines.locator('a[href*="wa.me"]')).toHaveCount(people);
-    await expect(footerLinks.first()).toBeVisible();
   }
 });
 
@@ -189,12 +190,12 @@ test("Arabic pages don't jump when the Arabic font arrives", async ({ page, isMo
 });
 
 test("phone numbers stay on one line inside their column", async ({ page, isMobile }) => {
-  // At 1024px the footer's contact column was narrower than a number, which broke onto two lines.
-  test.skip(isMobile, "the narrow footer column is a laptop layout");
+  // At 1024px a narrow column once broke a number onto two lines.
+  test.skip(isMobile, "the narrow columns are a laptop layout");
   await page.setViewportSize({ width: 1024, height: 768 });
   await open(page, "/en/book-a-visit");
   const numbers = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('footer a[href^="tel:"], .contact-line-value span')].map((el) => {
+    [...document.querySelectorAll<HTMLElement>('.contact-line-value span')].map((el) => {
       const r = el.getBoundingClientRect();
       const col = el.closest("li, .contact-line")!.getBoundingClientRect();
       return { text: el.textContent!.trim(), oneLine: r.height < parseFloat(getComputedStyle(el).fontSize) * 2, inside: r.right <= col.right + 1 && r.left >= col.left - 1 };

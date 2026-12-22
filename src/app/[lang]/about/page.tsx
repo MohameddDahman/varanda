@@ -52,7 +52,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                 <CountUp to={about.stat.value} />
               </p>
               <p className="t-label mt-4 text-ink-2">
-                {t(about.stat.unit)} — {t(about.stat.label)}
+                {t(about.stat.unit)} {t(about.stat.label)}
               </p>
             </div>
             <p className="t-h3 mt-16 max-w-[24ch]">

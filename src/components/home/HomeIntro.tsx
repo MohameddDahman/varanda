@@ -20,7 +20,7 @@ export function HomeIntro({ lang }: { lang: Lang }) {
               <CountUp to={about.stat.value} />
             </p>
             <p className="t-label mt-4 max-w-[24ch] text-ink-2">
-              {t(about.stat.unit)} — {t(about.stat.label)}
+              {t(about.stat.unit)} {t(about.stat.label)}
             </p>
           </div>
         </div>

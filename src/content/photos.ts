@@ -60,7 +60,6 @@ import glassClear from "@/assets/profile/glass-clear.jpg";
 import glassReflective from "@/assets/profile/glass-reflective.jpg";
 import glassFume from "@/assets/profile/glass-fume.jpg";
 import glassDouble from "@/assets/profile/glass-double.jpg";
-import installTeam from "@/assets/profile/install-team.jpg";
 // From the client's photo archive (2017–2025), enhanced: small WhatsApp copies AI-upscaled,
 // dark interiors lifted, colour corrected and given the same grade as the rest of the site.
 import modernVilla from "@/assets/photos/modern-villa.jpg";
@@ -231,7 +230,6 @@ export const photos = {
   glassReflective: p(glassReflective, "Reflective glass catching the sunset", "زجاج عاكس يعكس ضوء الغروب"),
   glassFume: p(glassFume, "Fumé tinted glass in a sliding window", "زجاج فاميه داكن في شباك جرار"),
   glassDouble: p(glassDouble, "Cross-section of a double-glazed unit", "مقطع في وحدة زجاج مزدوج"),
-  installTeam: p(installTeam, "A VARANDA installer fitting a uPVC sliding window", "فني من VARANDA يركّب شباك uPVC جرار"),
   modernVilla: p(modernVilla, "Modern villa with its ground-floor roller shutters down", "فيلا مودرن والشاتر مُغلق على الدور الأرضي"),
   modernVillaFront: p(modernVillaFront, "Garden side of the modern villa with large glazed doors on the ground floor", "واجهة الفيلا المودرن من ناحية الحديقة بأبواب زجاجية كبيرة في الدور الأرضي"),
   modernVillaWindow: p(modernVillaWindow, "Wide sliding window above a built-in window seat", "شباك جرار عريض فوق مقعد مدمج"),

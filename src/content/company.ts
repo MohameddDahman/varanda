@@ -21,8 +21,8 @@ export const about = {
   ],
   stat: {
     value: "20+",
-    unit: t("years", "عامًا"),
-    label: t("Of hands-on experience in uPVC", "من الخبرة العملية في مجال uPVC"),
+    unit: t("More than 20 years", "أكثر من 20 عامًا"),
+    label: t("of hands-on experience in uPVC", "من الخبرة العملية في مجال uPVC"),
   },
   pillars: [
     {

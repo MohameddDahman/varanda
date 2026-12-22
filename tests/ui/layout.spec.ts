@@ -203,3 +203,19 @@ test("phone numbers stay on one line inside their column", async ({ page, isMobi
   expect(numbers.length).toBeGreaterThan(0);
   for (const n of numbers) expect(n, n.text).toMatchObject({ oneLine: true, inside: true });
 });
+
+test("the 20+ sits over its caption, at the edge the text starts from", async ({ page }) => {
+  for (const url of ["/en", "/ar", "/en/about", "/ar/about"]) {
+    await open(page, url, { reduced: true });
+    const gap = await page.locator(".intro-stat").evaluate((el) => {
+      const edges = (node: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return range.getBoundingClientRect();
+      };
+      const [number, caption] = [edges(el), edges(el.nextElementSibling!)];
+      return Math.abs(document.dir === "rtl" ? number.right - caption.right : number.left - caption.left);
+    });
+    expect(gap, url).toBeLessThan(12);
+  }
+});

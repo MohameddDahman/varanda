@@ -1215,6 +1215,11 @@ svg {
   white-space: nowrap;
 }
 
+/* The number itself reads left to right, but in Arabic it sits over its caption, on the right. */
+[dir="rtl"] .intro-stat {
+  text-align: right;
+}
+
 /* One, two or four columns (never 3 + 1), sized by the list's own width so it works in the
    narrow home column and the full-width about page. Dividers sit between columns only; the
    outer edges stay open so the text lines up with the heading above. */

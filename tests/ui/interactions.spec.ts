@@ -276,3 +276,15 @@ test.describe("on a short laptop screen (125% scaling)", () => {
     }
   });
 });
+
+test("on a short window the open menu scrolls, without a scrollbar down its side", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a mouse wheel is a desktop thing");
+  await page.setViewportSize({ width: 760, height: 600 });
+  await open(page, "/ar/contact");
+  await page.locator(".menu-button").click();
+  const menu = page.locator("#site-menu");
+  await expect(menu).toHaveCSS("scrollbar-width", "none");
+  await menu.locator(".menu-link").nth(3).hover();
+  await page.mouse.wheel(0, 900);
+  await expect(menu.getByRole("link", { name: "احجز معاينة" })).toBeInViewport({ ratio: 1 });
+});

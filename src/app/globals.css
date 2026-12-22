@@ -44,6 +44,14 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: var(--header-h);
+  /* A slim bar in the brand's navy instead of the browser's wide light one. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-steel) var(--color-navy-950);
+}
+
+/* The open menu covers the page, so the page's bar melts into it (kept in place: no sideways jump). */
+html:has(.site-header[data-menu="open"]) {
+  scrollbar-color: var(--color-navy-950) var(--color-navy-950);
 }
 
 body {
@@ -560,6 +568,8 @@ svg {
   inset: 0;
   z-index: 55;
   overflow-y: auto;
+  /* On a short window the menu scrolls (wheel, touch, keys) without a bar down its side. */
+  scrollbar-width: none;
   visibility: hidden;
   clip-path: inset(0% 0% 100% 0%);
 }

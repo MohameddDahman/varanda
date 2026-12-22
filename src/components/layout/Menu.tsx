@@ -80,6 +80,8 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
     <div
       ref={root}
       id="site-menu"
+      // Smooth scrolling is stopped behind the menu; this lets the menu itself scroll on a short window.
+      data-lenis-prevent=""
       className="site-menu theme-deep"
       role="dialog"
       aria-modal="true"
